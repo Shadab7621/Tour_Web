@@ -1,0 +1,484 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   MAJESTIC TOUR — 60 / 30 / 10
+   60 dominant : --bg --surface --elevated --line
+   30 secondary: --ink --ink-2 --muted --contrast (architectural bands)
+   10 accent   : --accent (graphics) --accent-ink (text) --btn-* (fills)
+   ------------------------------------------------------------------ */
+:root,
+[data-theme="light"] {
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --elevated: #F2EEE7;
+  --line: rgba(22, 33, 32, 0.11);
+  --line-strong: rgba(22, 33, 32, 0.2);
+
+  --ink: #162120;
+  --ink-2: rgba(22, 33, 32, 0.86);
+  --muted: rgba(22, 33, 32, 0.72);
+  --contrast: #162120;
+  --contrast-2: #1F2D2B;
+  --on-contrast: #F5F1EA;
+  --on-contrast-muted: rgba(245, 241, 234, 0.76);
+
+  --accent: #E05A2B;
+  --accent-ink: #A93B15;          /* 6.1:1 on #FAF8F5 */
+  --accent-soft: rgba(224, 90, 43, 0.1);
+  --accent-glow: rgba(224, 90, 43, 0.38);
+  --btn-from: #C4471C;            /* #FFF = 4.86:1 */
+  --btn-to: #A93B15;
+
+  --glass: rgba(250, 248, 245, 0.7);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --road: #E9E3D9;
+  --road-edge: rgba(22, 33, 32, 0.12);
+  --shadow-lift: 0 24px 48px -30px rgba(22, 33, 32, 0.35);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0A1110;
+  --surface: #111B19;
+  --elevated: #172422;
+  --line: rgba(250, 248, 245, 0.11);
+  --line-strong: rgba(250, 248, 245, 0.2);
+
+  --ink: #F5F1EA;
+  --ink-2: #E4DFD5;
+  --muted: #A7B4B0;
+  --contrast: #162321;
+  --contrast-2: #1B2B29;
+  --on-contrast: #F5F1EA;
+  --on-contrast-muted: #C3CBC7;
+
+  --accent: #F06A3B;
+  --accent-ink: #F38A63;          /* 7.6:1 on #0A1110 */
+  --accent-soft: rgba(240, 106, 59, 0.14);
+  --accent-glow: rgba(240, 106, 59, 0.55);
+  --btn-from: #D14E20;            /* #FFF = 4.6:1 at mid-gradient ~4.9 */
+  --btn-to: #B43E16;
+
+  --glass: rgba(10, 17, 16, 0.62);
+  --glass-strong: rgba(17, 27, 25, 0.9);
+  --road: #172422;
+  --road-edge: rgba(250, 248, 245, 0.1);
+  --shadow-lift: 0 28px 56px -30px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-contrast: var(--contrast);
+  --color-contrast-2: var(--contrast-2);
+  --color-on-contrast: var(--on-contrast);
+  --color-on-contrast-muted: var(--on-contrast-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 30;
+    font-weight: 560;
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  img { display: block; max-width: 100%; }
+  select { appearance: none; -webkit-appearance: none; }
+}
+
+@layer components {
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(1.15rem, 4vw, 2.75rem);
+  }
+
+  .badge-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ----------------------------------------- Luxury buttons (rock-steady)
+     The button box NEVER moves on hover. Polish comes from
+     ::before border-beam, ::after specular sweep, an inner cursor
+     spotlight (--mx/--my) and the icon glide on the inner span only. */
+  .lux-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.003em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out, box-shadow 0.25s ease-out;
+  }
+  .lux-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+
+  /* cursor spotlight layer shared by all variants */
+  .lux-spot {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color, var(--accent-soft)), transparent 70%);
+    transition: opacity 0.25s ease-out;
+  }
+  .lux-btn:hover .lux-spot { opacity: 1; }
+
+  .lux-btn--primary {
+    --spot-color: rgba(255, 228, 205, 0.42);
+    color: #FFFFFF;
+    background: linear-gradient(180deg, var(--btn-from) 0%, var(--btn-to) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 12px 26px -16px var(--accent-glow);
+  }
+  .lux-btn--primary:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 16px 34px -14px var(--accent-glow);
+  }
+  .lux-btn--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--beam-angle, 0deg), transparent 0 68%, rgba(255, 232, 210, 0.95) 80%, transparent 90%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam-spin 4.4s linear infinite;
+  }
+  .lux-btn--primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.3) 48%, transparent 62%);
+    transform: translateX(-120%);
+    animation: shimmer-sweep 4s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  }
+
+  .lux-btn--outline {
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+  }
+  .lux-btn--outline:hover { border-color: var(--accent); }
+
+  .lux-btn--glass {
+    color: var(--ink);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  }
+  .lux-btn--glass:hover { border-color: var(--line-strong); background: var(--glass-strong); }
+
+  .lux-btn--light {
+    --spot-color: rgba(224, 90, 43, 0.16);
+    color: #162120;
+    background: #F5F1EA;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .lux-btn--light:hover { background: #FFFFFF; }
+
+  .lux-btn--active {
+    color: var(--bg);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .lux-label { position: relative; z-index: 2; }
+
+  /* kinetic icon glide — only the inner glyph translates */
+  .lux-icon-swap {
+    position: relative;
+    z-index: 2;
+    display: inline-grid;
+    width: 1.1em;
+    height: 1.1em;
+    overflow: hidden;
+  }
+  .lux-icon-swap > * {
+    grid-area: 1 / 1;
+    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lux-icon-swap > :last-child { transform: translateX(-140%); }
+  .lux-btn:hover .lux-icon-swap > :first-child,
+  .lux-btn:focus-visible .lux-icon-swap > :first-child { transform: translateX(140%); }
+  .lux-btn:hover .lux-icon-swap > :last-child,
+  .lux-btn:focus-visible .lux-icon-swap > :last-child { transform: translateX(0); }
+
+  /* -------------------------------------------- Spotlight card */
+  .spot-card {
+    position: relative;
+    isolation: isolate;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: border-color 0.25s ease-out, box-shadow 0.3s ease-out;
+  }
+  .spot-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 0%), var(--accent-soft), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+  }
+  /* 1px spotlight border sheen */
+  .spot-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 4;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 0%), var(--accent), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+  }
+  .spot-card:hover { box-shadow: var(--shadow-lift); }
+  .spot-card:hover::before,
+  .spot-card:hover::after { opacity: 1; }
+
+  /* arched Mughal window (Hawa Mahal jharokha) */
+  .arch {
+    border-radius: 999px 999px 28px 28px;
+  }
+
+  /* -------------------------------------------- Road (desktop SVG) */
+  .road-base { fill: none; stroke: var(--road); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+  .road-edge { fill: none; stroke: var(--road-edge); stroke-width: 32; stroke-linecap: round; stroke-linejoin: round; }
+  .road-dash { fill: none; stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 9 13; stroke-linecap: round; }
+  #road-progress-path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+  }
+
+  /* -------------------------------------------- Road (mobile serpentine SVG) */
+  #road-svg-mobile .road-edge { stroke-width: 22; }
+  #road-svg-mobile .road-base { stroke-width: 20; }
+  #road-svg-mobile .road-dash { stroke-width: 1.5; stroke-dasharray: 6 9; }
+  #road-svg-mobile .road-progress {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px var(--accent-glow));
+  }
+
+  /* -------------------------------------------- Marquee */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  /* -------------------------------------------- Boarding pass */
+  .pass-dialog {
+    margin: 0 0 0 auto;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(560px, 100vw);
+    max-width: 100vw;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  .pass-dialog::backdrop {
+    background: rgba(6, 11, 10, 0.58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  .pass-dialog[open] .pass-panel { animation: pass-in 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pass-dialog[open]::backdrop { animation: fade-in 0.3s ease-out; }
+
+  .perforation { position: relative; height: 28px; margin-inline: -1px; }
+  .perforation::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 50%;
+    border-top: 2px dashed var(--line-strong);
+  }
+  .perforation::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 0 50%, var(--pass-cutout) 13px, transparent 14px),
+      radial-gradient(circle at 100% 50%, var(--pass-cutout) 13px, transparent 14px);
+  }
+
+  .barcode { height: 46px; display: flex; align-items: stretch; gap: 2px; }
+  .barcode > span { background: var(--ink); border-radius: 1px; transition: width 0.3s ease-out; }
+
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.6rem 0.85rem;
+    font: inherit;
+    font-weight: 500;
+    transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  select.field {
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+  .field:hover { border-color: var(--muted); }
+  .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field[aria-invalid="true"] { border-color: #C2341B; }
+  [data-theme="dark"] .field[aria-invalid="true"] { border-color: #FF7A5C; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+  }
+
+  /* topographic contour texture for architectural bands */
+  .contours {
+    background-image: repeating-radial-gradient(circle at 78% 30%, transparent 0 22px, rgba(245, 241, 234, 0.05) 22px 23px);
+  }
+
+  .beacon-ping { animation: beacon-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+@keyframes shimmer-sweep {
+  0%, 58% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes pass-in {
+  from { transform: translateX(100%); opacity: 0.4; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes beacon-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes compass-spin { to { transform: rotate(360deg); } }
+.compass-spin { animation: compass-spin 30s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lux-btn--primary::before,
+  .lux-btn--primary::after,
+  .beacon-ping,
+  .compass-spin { animation: none !important; }
+}
